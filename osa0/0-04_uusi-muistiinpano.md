@@ -14,17 +14,17 @@ sequenceDiagram
   Note right of browser: Selain lataa sivun uudelleen
   browser ->> server: GET https://studies.cs.helsinki.fi/exampleapp/notes
   activate server
-  server ->> browser: HTML dokumentti
+  server ->> browser: HTML-dokumentti
   deactivate server
   
   browser ->> server: GET /exampleapp/main.css
   activate server
-  server ->> browser: CSS tyylitiedosto
+  server ->> browser: CSS-tiedosto
   deactivate server
   
   browser ->> server: GET /exampleapp/main.js
   activate server
-  server ->> browser: JS tiedosto
+  server ->> browser: JS-tiedosto
   deactivate server
 
   Note right of browser: Selain alkaa suorittamaan JS koodia mikä noutaa notet palvelimelta
