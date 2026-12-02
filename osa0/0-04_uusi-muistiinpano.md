@@ -3,33 +3,36 @@ sequenceDiagram
   participant browser
   participant server
 
-  %% Käyttäjä lähettää lomakkeen
+  Note right of browser: Käyttäjä kirjoittaa noten ja painaa tallenna nappia
+
   browser ->> server: POST https://studies.cs.helsinki.fi/exampleapp/new_note
   activate server
-  server ->> browser: Ei vastausdataa koska pyyntö uudelleenohjattu
+  Note right of server: Palvelin lisää uuden noten taulukkoon
+  server ->> browser: 302 Löytyi, Ohjataan: /exampleapp/notes
   deactivate server
 
-  %% Selaimen uudelleenohjaus
+  Note right of browser: Selain lataa sivun uudelleen
   browser ->> server: GET https://studies.cs.helsinki.fi/exampleapp/notes
   activate server
-  server ->> browser: HTML document
+  server ->> browser: HTML dokumentti
   deactivate server
   
-  %% Haetaan staattiset osat
   browser ->> server: GET /exampleapp/main.css
   activate server
-  server ->> browser: CSS styling
+  server ->> browser: CSS tyylitiedosto
   deactivate server
   
-  %% Lisätään uusi note listaan ja haetaan data.json sivulle
   browser ->> server: GET /exampleapp/main.js
   activate server
-  server ->> browser: JS file
+  server ->> browser: JS tiedosto
   deactivate server
 
-  %% Kaikki notet
+  Note right of browser: Selain alkaa suorittamaan JS koodia mikä noutaa notet palvelimelta
+
   browser ->> server: GET /exampleapp/data.json
   activate server
-  server ->> browser: JSON
+  server ->> browser: JSON sisältö
   deactivate server
+
+  Note right of browser: Selain suorittaa takaisinkutsun jolla renderöi notet.
 ```
