@@ -1,0 +1,17 @@
+```mermaid
+sequenceDiagram
+  participant browser
+  participant server
+
+  Note right of browser: Käyttäjä kirjoittaa noten ja painaa Tallenna-nappia
+
+  Note right of browser: JavaScript-koodi lisää uuden noten listaan ja renderöi listan uudelleen
+
+  browser->>server: POST https://studies.cs.helsinki.fi/exampleapp/new_note_spa
+  activate server
+  Note right of server: Pyynnön mukana lähetetään JSON-muotoinen muistiinpano { "content": "uusi note", "date": "..." }
+  server-->>browser: 201 Created { "message": "note created" }
+  deactivate server
+
+  Note right of browser: Selain pysyy samalla sivulla eikä lataa sivua uudelleen
+```
